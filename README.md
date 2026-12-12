@@ -1,73 +1,124 @@
 # Insightwell
 
-**Ask your data anything, by typing or by voice, and get charts and plain-English answers you can trust.**
+**Drop in the sales sheet you already keep, ask it questions in plain English, and get charts and answers you can check.**
 
-Insightwell is a local AI analytics workspace that runs on your own computer.
-- You ask a question, such as "Which city had the worst air last winter?"
-- A team of six AI analysts plans the analysis, and a database engine computes every number.
-- The answer comes back as two to four charts chosen for the data, a short written answer, and the reasoning behind it.
-- You can restyle any chart, build your own, pin charts to boards, and compare places or periods side by side.
+![Tour preview](video/insightwell-v3-preview.gif)
 
-Version 2 adds a landing page with a live demo, private accounts, a chart studio, boards, a compare page, analytics on any uploaded dataset, dark and light theme pairs, a custom icon set, and much more motion and 3D.
-
-![Tour preview](video/preview.gif)
-
-▶ **Full 83-second tour:** [video/insightwell-tour.mp4](video/insightwell-tour.mp4)
+**Full 72-second tour:** [video/insightwell-v3-tour.mp4](video/insightwell-v3-tour.mp4)
 
 > This repository is a showcase: screenshots and a demo video only. The source code is private.
 
-![Landing page](screenshots/showcase-landing-hero--saffron-dusk.png)
+## What it is
 
-## Highlights
+Insightwell is an analytics app for shop owners and small teams. It runs on their own computer, or on a small server.
+You give it the Excel or CSV export you already have, ask a question the way you would ask a colleague, and get a
+sentence, two to four charts and the working behind every number.
+
+![Landing page](screenshots/01-landing--dark.png)
+
+## The problem
+
+Small businesses run on spreadsheet exports from billing software. Those files are messy (title rows, totals, rupees
+typed as text, typos, copied rows) and the big tools expect clean tables, a data model and formulas like DAX before
+they show anything. Research for this project collected 30 complaints people post on forums and review sites about
+analytics tools, with sources. The common ones:
+
+- dashboards get built and then nobody opens them
+- a number with no target: is this good or bad?
+- two reports, two numbers, and hours spent finding out why
+- data goes stale or a source changes, and nobody notices
+- the real work still happens in Excel, because exports lose their layout and formulas
+- the tools are built for experts
+
+Insightwell now answers 29 of the 30. The one left out on purpose is scheduled email: nothing leaves the computer
+without the owner's permission, so the brief stays in the app and can be downloaded instead.
+
+## What it does
 
 | | |
 |---|---|
-| **Landing page and live demo** | Explains the app with a working ask demo. "Try the live demo" opens a guest workspace with sample data, no sign-up needed |
-| **Private accounts** | Each person sees only their own answers, uploads, boards and watches, read through their own private database connection. The first account is the owner and manages the AI keys |
-| **2 to 4 charts per answer** | Chosen by the data and never padded. A single-number question gets one |
-| **Chart studio** | Change colours (10 palettes), switch chart type, add a chart, or build one from any columns. A built-in advisor suggests a better chart only when it is clearly better |
-| **Boards** | Pin figures and notes, resize and reorder tiles, refresh them on new data, and present a board full screen |
-| **Compare** | Two cities, periods or groups side by side, with the difference explained in plain words |
-| **Any dataset** | Radar, forecast, what-if, story, map, watches and insight of the day all work on your own Excel or CSV uploads, driven by their columns |
-| **Six-agent AI team** | Planner, Analyst, Statistician, Skeptic, Judge and Narrator, running on Gemini with automatic rotation across keys and models |
-| **Numbers you can trust** | Every figure is computed by DuckDB, and any number the AI writes is checked against the computed facts before it is shown |
-| **Works offline too** | Saved expert answers and a built-in analyst take over when no AI key is available. A status dot shows green, amber or grey |
-| **Anomaly radar** | Finds unusual days automatically, such as the Diwali smog spikes, against a seasonal baseline |
-| **Live 3D map** | One tower per city: height is fine dust, colour is the air quality band, and farm fires glow. Drag to turn it |
-| **Forecast and what-if** | Benchmarks several forecasting methods and uses the most accurate, with sliders for "what if wind were 20% stronger?" |
-| **Story mode, watches, voice** | Animated slide decks that read themselves aloud, hourly alerts, and "Hey Jarvis" to ask hands-free |
-| **Theme pairs** | Pick a dark theme and a light theme separately; T switches between them, or follow your computer's setting |
+| **Cleans the file and shows its work** | Finds the header row, drops title and total rows, reads Indian number formats and day-first dates, merges stray spellings and removes copied rows. Every step can be switched off, with a quality score before and after |
+| **Answers in plain English** | Typed or spoken. Every number is computed by a database engine from the rows, never written by the AI. With Gemini keys a team of six AI roles plans and writes; with none, a built-in analyst answers |
+| **What changed since you last looked** | A short brief of the few changes worth attention, with targets, pace to the month's end and a list of what is slipping |
+| **Reconcile two numbers** | When the accountant's figure and the app's disagree, it builds a bridge from one to the other, one cause at a time, with the rows behind each step |
+| **Did it work?** | Compares the store or product you changed with similar ones that didn't change, before and after the date, with a likely range |
+| **Business lenses** | 80/20 and A/B/C classes, cohort retention, customer groups, peer benchmark, a sales funnel and products bought together, suggested from the file's own columns |
+| **Pivots and a living Excel file** | Pivot tables with drill-down to rows, and Excel exports whose totals are real formulas |
+| **Honesty checks** | A badge under each chart when it could mislead: a cut axis, a partial last period, a few rows behind a bar, or a trend that reverses inside every group |
+| **Tamil and Hindi** | Any answer explained in either language, with the numbers held fixed |
+| **Find anything** | One search across boards, answers, datasets, columns, glossary terms, notes and targets |
 
-The flagship dataset is **India air quality**: 24 cities, daily from 2024 to 2026, plus farm-fire points. It is shown here as modelled practice data built on real seasonal patterns.
+## What is new compared with Power BI and Tableau
+
+Honestly: Power BI and Tableau are far bigger. They have hundreds of data connectors, enterprise sharing and
+permissions, very large data, mature visuals, and AI features such as key influencers, Q&A, Copilot summaries,
+Explain Data and Tableau Pulse digests. Insightwell does not try to match them on scale.
+
+What it does differently:
+
+- **Messy files without setup.** Cleaning runs by itself and is shown as a recipe you can undo, instead of steps you
+  build by hand in Power Query.
+- **Numbers you can trace.** Click a number in a sentence and see the rows and query behind it. No tool we found ties
+  a number in generated text back to its records.
+- **Misleading-chart checks with a fix.** Research prototypes test charts this way; we found no BI tool that ships it
+  per chart, with the honest version one click away.
+- **A reconciler and "did it work?"** We found no tool that explains the gap between two numbers as a bridge, or
+  checks a business change against similar groups.
+- **Indian context.** Rupees in lakh and crore, day-first dates, 4-4-5 retail calendars and financial years from
+  April, Tamil and Hindi.
+- **Free and local.** No per-viewer licence; the data stays on the owner's computer.
+
+## Design
+
+The look was reviewed against a checklist of signs of a template-made site and rebuilt: a top bar with four groups
+(Ask, Data, Explore, Watch) instead of a chat-style sidebar, Fraunces for headings and Atkinson Hyperlegible (drawn
+for low-vision readers) for text, six warm themes that pass a WCAG AA contrast test, a hand-drawn icon set, and a
+phone layout with a bottom bar. Every effect can be turned down.
+
+## Security and privacy
+
+Argon2id passwords, two-step sign-in with any authenticator app, sessions you can see and end, lockouts after wrong
+passwords, roles (owner, admin, member, viewer) with invite codes, protection against cross-site requests, strict
+security headers, AES-256-GCM encryption of uploads and keys on disk, an audit log, and a privacy page to switch the AI
+off, set how long things are kept, download everything or delete the account. Plans and billing (Razorpay in test
+mode, GST invoices) and a free deployment path with HTTPS and backups are ready for when it goes online.
 
 ## Screens
 
 | | |
 |---|---|
-| ![Home](screenshots/showcase-home--saffron-dusk.png) | ![Answer with figure menu](screenshots/showcase-answer-figure-menu--saffron-dusk.png) |
-| **Home:** ask, insight of the day, recent answers | **Answer:** a figure's colour menu open |
-| ![Chart studio](screenshots/showcase-studio-suggestion--saffron-dusk.png) | ![Board](screenshots/showcase-board--saffron-dusk.png) |
-| **Chart studio** with the advisor's suggestion | **A board** of pinned charts and a note |
-| ![Compare](screenshots/showcase-compare--saffron-dusk.png) | ![Radar](screenshots/showcase-radar-diwali--saffron-dusk.png) |
-| **Compare** two cities | **Anomaly radar** finding the Diwali spikes |
-| ![3D map](screenshots/showcase-map-3d--saffron-dusk.png) | ![Theme pair](screenshots/showcase-appearance-theme-pair--saffron-dusk.png) |
-| **Live 3D map** | **Appearance:** choosing a dark and light pair |
-| ![Answer, light](screenshots/answer--monsoon.png) | ![Board, light](screenshots/board--monsoon.png) |
-| **Answer** in Monsoon (light) | **Board** in Monsoon |
-| ![Upload](screenshots/data-upload--monsoon.png) | ![Forecast](screenshots/forecast--saffron-dusk.png) |
-| **Your own data** with its health check | **Forecast and what-if** |
-| ![Story](screenshots/story-air--saffron-dusk.png) | ![Watches](screenshots/watch--saffron-dusk.png) |
-| **Story mode** | **Watches and alerts** |
-| ![Sign in](screenshots/signin--saffron-dusk.png) | ![Account](screenshots/account--monsoon.png) |
-| **Sign in** | **Account** |
-| ![Landing, light](screenshots/welcome--monsoon.png) | ![Under the hood](screenshots/under-the-hood--monsoon.png) |
-| **Landing** in Monsoon | **Under the hood:** every query and model call |
+| ![Cleaning a messy upload](screenshots/04-upload-cleanup--light.png) | ![An answer](screenshots/06-answer--dark.png) |
+| **A messy export, cleaned**, with every step shown and a quality score | **An answer** with its working and target bands |
+| ![What changed](screenshots/08-what-changed--light.png) | ![Targets and act-on](screenshots/09-targets-and-act-on--dark.png) |
+| **Since you last looked** | **Targets with four levels**, and what is slipping |
+| ![Data model](screenshots/11-data-model--light.png) | ![Pivot table](screenshots/14-pivot--dark.png) |
+| **Joining two files** on the column they share | **Pivot table** with heat shading |
+| ![Cohorts](screenshots/16-lens-cohorts--light.png) | ![Funnel](screenshots/18-lens-funnel--dark.png) |
+| **Cohort retention** | **Funnel**: where orders drop out |
+| ![Bought together](screenshots/19-lens-bought-together--light.png) | ![Reconcile numbers](screenshots/20-reconcile--dark.png) |
+| **Products bought together** | **Why two numbers don't match** |
+| ![Did it work?](screenshots/22-did-it-work--light.png) | ![Find anything](screenshots/23-find-anything--dark.png) |
+| **Did the new billing counter work?** | **Find anything** |
+| ![Plans](screenshots/29-plans--light.png) | ![Account security](screenshots/31-account-security--dark.png) |
+| **Plans** in test mode | **Two-step sign-in and sessions** |
 
-<p align="center"><img src="screenshots/showcase-landing-phone--saffron-dusk.png" width="300" alt="Landing page on a phone"></p>
-<p align="center"><b>The landing page on a phone</b></p>
+<img src="screenshots/43-phone-what-changed--dark.png" alt="The brief on a phone" width="320">
 
-All 24 screenshots are in [screenshots/](screenshots/).
+**The brief on a phone.**
 
-## Built with
 
-React 19, TypeScript, Vite, Tailwind, ECharts and echarts-gl, three.js, framer-motion · FastAPI, DuckDB, pandas, statsmodels, scikit-learn · Google Gemini · openWakeWord
+The sample file is a made-up year of sales for three stores in Tamil Nadu, about 33,000 bill lines, written with the
+mess real exports have.
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Web app | React 19, TypeScript, Vite, Tailwind, ECharts (with WebGL for 3D), framer-motion, zustand |
+| Server | Python, FastAPI, DuckDB, pandas, statsmodels, scikit-learn |
+| Files and reports | openpyxl (Excel with formulas), reportlab (PDF), python-pptx (PowerPoint) |
+| AI | Gemini API, optional; a six-role team with automatic rotation across keys and models |
+| Security | argon2-cffi, cryptography (AES-256-GCM), time-based one-time codes |
+| Payments | Razorpay in test mode, with a built-in payment simulator |
+| Hosting | Docker, an Oracle Cloud free VM or Render with Neon, HTTPS, backups, GitHub Actions |
+| Quality | 826 backend tests and 198 frontend tests, a WCAG AA contrast test for every theme |
